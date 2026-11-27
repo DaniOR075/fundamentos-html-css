@@ -1,0 +1,88 @@
+<!--
+
+/* ---------------------------------------------------- */
+/* NESTOR DAVID CHAVEZ MARTINEZ - INGENIERO ELECTRONICO */
+/* INSTRUCTOR SENA - ANALISIS Y DESARROLLO DE SOFTWARE  */
+/* +57 3125685865  nestordavidchavezmartinez@gmail.com  */
+/* ---------------------------------------------------- */
+
+------------------------------------------------------
+CASCADA & ESPECIFICIDAD: ORDEN & PRIORIDAD DE ESTILOS
+------------------------------------------------------
+
+CASCADA => Signifa que el orden de las reglas en CSS IMPORTA!
+
+CSS:
+  <style>
+
+    h1{
+      color: blue;
+      background-color: orange;
+    }
+
+    h1{
+      color: red;
+      background-color: black;
+    }
+  </style>
+
+HTML:
+
+  <h1>UNO NO SABE LO QUE TIENE, HASTA QUE LO PIERDE.</h1>
+
+--------------------------
+ESPECIFIDAD DE LOS ESTILOS
+--------------------------
+
+Los navegadores determinan que reglas de CSS deben aplicarse a los elementos HTML.
+
+El orden y origen de clasificacion del CSS, intervienen en este proceso.
+
+Aveces los navegadores entran en conflicto porque no saben que reglas aplicar. La manera de CSS para solucionar este conflicto es teniendo en cuenta la ESPECIFICIDAD de los selectores.
+
+Entre mayor ESPECIFICIDAD, mayor probabilidad de que sus declaraciones se usen sobre las demas.
+
+REGLAS DE CSS POR ESPECIFICIDAD:
+X 0 0 0 0 | !important
+  X 0 0 0 | Estilos en linea
+    X 0 0 | Selector ID
+      X 0 | Selector Clase, Atributo & Pseudoclases
+        X | Selector Tipo y Pseudoelementos
+        0 | Selector Universal
+
+Ejemplo:
+
+#hola h1::first-letter
+
+1 0 0       => #hola
+    1       => h1
++   1       => ::first-letter
+______
+1 0 2       => Mas especificidad
+
+p.sidemenu div:hover
+
+    1      => p
+  1 0      => .sidemenu
+    1      => div
++ 1 0      => :hover
+_______
+  2 2      => Menos especificidad
+
+Ejemplo:
+
+CSS:
+  <style>
+    #adso{
+      color: red;
+    }
+
+    .sena{
+      color: blue !important;
+    }
+  </style>
+
+HTML:
+<h1 id="adso" class="sena"> Quiero enseñar todo lo que se, pero no me lo permiten. </h1>
+
+-->

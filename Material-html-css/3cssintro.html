@@ -1,0 +1,256 @@
+<!--
+ 
+/* ---------------------------------------------------- */
+/* NESTOR DAVID CHAVEZ MARTINEZ - INGENIERO ELECTRONICO */
+/* INSTRUCTOR SENA - ANALISIS Y DESARROLLO DE SOFTWARE  */
+/* +57 3125685865  nestordavidchavezmartinez@gmail.com  */
+/* ---------------------------------------------------- */
+
+--------------------------------
+ANATOMIA DE UNA DECLARACION CSS
+--------------------------------
+
+SELECTOR {
+    PROPIEDAD : VALOR;
+}
+
+Selector => Es el puente que comunica HTML con CSS. Con los selectores vamos a poder indicar que elementos HTML queremos estilizar.
+
+Llaves {} => Va todo el codigo CSS.
+
+Propidad => El nombre del estilo CSS a aplicar.
+
+Valor => El valor que tomará la propiedad. Especifica el resultado del estilo aplicado.
+
+Ejemplo:
+
+h1{
+    color: red;
+}
+
+-----------------------------
+TIPOS DE SELECTORES - BASICOS
+-----------------------------
+
+1. DE TIPO     => div{...}
+2. DE CLASE    => .nombreDeClase{...}
+3. DE ID       => #nombreDeID{...}
+4. DE ATRIBUTO => a[Atributo="valor"]{...}
+5. UNIVERSAL   => *{...}
+
+Ejemplo:
+
+CSS:
+<style>
+        *{
+            background-color: papayawhip;
+        }
+
+        div{
+            background-color: pink;
+        }
+
+        .titulo{
+            color:blueviolet;
+        }
+
+        #tituloDos{
+            color: red;
+        }
+
+        a[target="_blank"]{
+            color: orange;
+        }
+    </style>
+
+HTML:
+
+<body>
+    <div class="titulo">Mi mamá me dio la vida.</div>
+    <div id="tituloDos">El SENA las ganas vivirla.</div>
+    <a href="https://htmlcolorcodes.com/es/&quot; target="_blank">Color's Link</a>
+</body>
+
+----------------------------------
+TIPOS DE SELECTORES - COMBINADORES
+----------------------------------
+
+1. DESCENDIENTES           => div p
+2. HIJO DIRECTO            => div > p
+3. ELEMENTO ADYACENTE      => div + p
+4. GENERAL DE HERMANOS     => div ~ p
+
+1. Descendientes => Selecciona a todos los elementos <p> que estén dentro de un <div>, sin importar el nivel (hijos, nietos, etc).
+
+CSS:
+    <style>
+        div p{
+            color: lime;
+        }
+    </style>
+
+HTML:
+
+    <div>
+        <p>ESTE SI CAMBIA</p>
+        <p>ESTE SI CAMBIA</p>
+        <section>
+            <p>ESTE SI CAMBIA???</p>
+        </section>
+    </div>
+
+    <p>ESTE NO CAMBIA</p>
+
+2. HIJO DIRECTO => Selecciona solo a los <p> que son hijos directos del <div>.
+
+CSS:
+    div > p{
+        color: pink;
+    }
+
+HTML:
+    <div>
+        <p>ESTE SI CAMBIA</p>
+        <p>ESTE SI CAMBIA</p>
+        <section>
+            <p>ESTE NO CAMBIA</p>
+        </section>
+        <p>ESTE SI CAMBIA</p>
+    </div>
+
+    <p>ESTE NO CAMBIA</p>
+   
+3. ELEMENTO ADYACENTE => Selecciona el primer <p> que aparece inmediatamente despues de un <div>.
+
+4. GENERAL DE HERMANOS => Selecciona todos los <p> que están despues de un <div> y sean hermanos (mismo nivel).
+
+----------------------------------------------------
+TIPOS DE SELECTORES - PSEUDOCLASES & PSEUDOELEMENTOS
+----------------------------------------------------
+
+PSEUDOCLASES => Definen un estado especial de un elemento HTML. Se escriben con ':'.
+PSEUDOCLASES => Estado del elemento. ""
+
+1. :active
+2. :focus
+3. :hover
+4. :nth-child(n)
+
+PSEUDOELEMENTOS => Permiten estilizar partes especificas de un elemento HTML, como si se creara una parte nueva. 
+Se escriben con '::'.
+
+PSEUDOELEMETNO => Una parte del elemento.
+
+1. ::after
+2. ::before
+3. ::first-letter
+4. ::placeholder
+
+Ejemplo :hover => Representa el estado en el cual el cursor está sobre el elemento HTML.
+
+CSS:
+    <style>
+        div{
+            color: pink;
+        }
+
+        div:hover{
+            color: blue;
+            font-size: 50px;
+            background-color: red;
+            font-style: italic;
+        }
+    </style>
+
+HTML:
+    <div>SEÑÁLAME</div>
+
+
+Ejemplo :active => Representa el estado de un elemento al momento de dar click sobre el.
+
+CSS:
+    <style>
+        div{
+            color: lime;
+        }
+
+        div:active{
+            color: red;
+        }
+    </style>
+
+HTML:
+    <div>CLICKME</div>
+
+Ejemplo :focus => Cuando input está seleccionado.
+
+CSS:
+    <style>
+        input:focus{
+            color: pink;
+        }
+    </style>
+
+HTML:
+    <input type="text">
+
+Ejemplo :nth-child(n) => Representa el estado en el cual coinciden los hijos del elemento según el valor indicado.
+
+CSS:
+    <style>
+        li:nth-child(3){
+            color: papayawhip;
+        }
+    </style>
+
+HTML:
+    <ul>
+        <li>Elemento 1</li>
+        <li>Elemento 2</li>
+        <li>Elemento 3</li>
+    </ul>
+
+Ejemplo ::before => Agrega contenido antes del elemento.
+
+Ejemplo ::after => Agrega contenido despues del elemento.
+
+CSS:
+    <style>
+        p::before{
+            content: '💩';
+        }
+
+        p::after{
+            content: '😰';
+        }
+    </style>
+
+HTML:
+    <p>Estoy que lo dejo flotando.</p>
+    <p>Estoy que lo dejo flotando.</p>
+    <p>Estoy que lo dejo flotando.</p>
+
+Ejemplo ::first-letter => Modifica la primera letra del contenido.
+
+CSS:
+    <style>
+        p::first-letter{
+            color: red;
+            font-style: oblique;
+            background-color: aquamarine;
+            font-size: 50px;
+        }
+    </style>
+
+HTML:
+<p>DONDE ME DE EL PATAZO, LLEVA. 🥵</p>
+
+Ejemplo ::placeholder => Modifica el texto placeholder de un input.
+CSS:
+    input::placeholder{
+        color: red;
+    }
+
+HTML:
+    <input type="text" placeholder="Ingrese nombre">
+-->

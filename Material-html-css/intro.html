@@ -1,0 +1,202 @@
+<!-- 
+ 
+Que son y para que sirven HTML y CSS
+
+
+HTML => Lenguaje de marcado de hipertexto
+HTML => Ayuda a estructurar una pagina WEB (Texto,imagenes,botones....)
+HTML => Esqueleto
+
+CSS => Hoja de estilos en cascada
+CSS => Estilizar los elementos HTML
+
+
+
+
+HTML & CSS trabajan juntos para darle vida a nuestras paginas WEB
+
+Motores de renderisado en navegadores: Funcionamiento & etapas
+
+Todos nuestros navegadores cuando los instalamos traen consigo un motorcito que le que les ayuda a traducir cada archivo HTML que nosotros queramos.
+
+Cada navegador tiene su propio motor:
+Chrome => Blink
+Edge => Edge HTML
+Safari => Webkit
+FireFox => Gecko
+
+Los motores son los que convierten los archivos HTML a pixeles
+
+5 pasos del navegador
+1. Pasa los archivos HTML a objetos (el DOM). Esto para que el navegador pueda entenderlo. DOM: Document Object Model.
+2. Calcula el estilo correspondiente a cada nodo en el DOM.
+3. Calcula las dimensiones de cada nodo y empieza a estructuras la pagina WEB.
+4. Pinta las diferentes cajas.
+5. Toma las capas y las convierte  en una imagen, para finalmente mostrar esta  imagen en pantalla.
+
+----------------------------
+ANATOMIA DE UN ELEMENTO HTML
+----------------------------
+
+Nos tenemos que familiarizar con la sintaxis:
+
+<etiqueta de apertura> CONTENIDO </etiqueta de cierre>
+Ejemplo:
+<h1>ADSO</h1>
+
+En la etiqueta de apertura se pueden colocar atributos.
+<h1 atributos="valor">
+
+Ejemplo:
+<h1 class="nombreDeClase">
+
+Los atributos permiten la comunación con CSS.
+
+-----------------------
+ELEMENTOS VACIOS - HTML
+-----------------------
+
+No todas las etiquetas tienen apertura y cierre.
+<img src="img/niños.jpg" alt="nombre" id="nombreID">
+
+-----------
+ANIDAMIENTO
+-----------
+
+    <h1>ADSO</h1>
+    <p>Tiene unos aprendices</p>
+    <ul>
+        <li>Increibles</li>
+        <li>Maravillosos</li>
+        <li>Guapxs</li>
+    </ul>
+
+-----------------------------
+ANATOMIA DE UN DOCUMENTO HTML
+-----------------------------
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   
+</body>
+</html>
+
+** <!DOCTYPE html> : Declara el tipo de Documento. Le dice al navegador:
+"Esto es HTML5". Sin esto, algunos navegadores pueden interpretar mal el codigo.
+
+** <html lang="en"> : Es la etiqueta raiz de todo el documento HTML, TODO! va dentro de ella.
+lang="en" indica el idioma del contenido. Si es en español, lo correcto seria: lang = "es".
+
+** <head> : Contiene informacion sobre la pagina, no lo que el usario ve directamente.
+Aqui van configuraciones, metadatos, enlaces a CSS, etc.
+
+**  <meta charset="UTF-8"> : Define la codificacion de los caracteres.
+
+Permite usar:
+tildes   => á, é, í.
+Simbolos => @
+Sin esto, podriamos ver carecteres raros: Ã±
+
+** <meta name="viewport" content="width=device-width, initial-scale=1.0"> :
+Hace que la pagina sea responsive (adaptable a diferentes pantallas/resoluciones/dispositivos).
+width=device-width => Ajusta el ancho del dispositivo.
+initial-scale=1.0 => Ajusta el nivel del Zoom Inicial.
+
+Sin esta linea la pagina en un celular, se veria como una version reducida.
+
+** <title>Document</title> : Define el titulo de la pagina.
+Es lo que aparece en la pestaña del navegador & los resultados de busqueda (Google).
+
+** <body> : Aquí va todo lo visible para el usario: textos, imagenes, botones, formularios.
+
+
+se debe utilizar etiquetas adecuadas.
+
+Etiquetas con significacdo
+1.Ayuda al sitio a ser accecible
+2. mejora el posicionamiento SEO (Search Engine Optimization)
+SEO => conjunto de tecnicas orientadas a mejorar la visibilidad y el posicionamiento
+3.Codigo mas claro.
+
+Estructura de una pagina web
+1.Cabecera
+2.Barra de navegacion
+3.Contenido
+
+LAYAOUT:
+<header>
+<nad>
+
+** Enlaces:
+    <a>
+
+    Textos:
+    <h1>...<h6>
+    <p>
+    <span>
+
+    Imagenes y videos
+    <img>
+    <svg>
+    <iframe>
+    <video>
+
+    Formularios:
+    <form>
+    <input>
+    <label>
+    <button>  
+        
+        
+    listas
+    <ul>
+    <ol>
+    <li>
+
+    -->
+        
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <h1>Enanos albinos</h1>
+    </header>
+    <nav>
+        <ul>
+            <li>about us</li>
+            <li>Puta ome tengo hambre</li>
+        </ul>
+    </nav>
+    <main>
+<div>                                   
+            <img src="" alt="nombre">
+        </div>
+
+        <div>
+            <h2>Gatitokawai69</h2>
+            <p>Mi gatito miau miau ay mi gatito miau miau</p>
+        </div>  
+        
+        <form action="/">
+            <label for="name">Nombre</label>
+            <input type="text " id="name">
+        </form>
+    </main>
+    <footer>
+<a href="">Instagram</a>
+    </footer>
+</body>
+</html>
