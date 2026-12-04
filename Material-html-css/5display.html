@@ -1,0 +1,137 @@
+<!--
+
+
+-------------
+DISPLAY - CSS  
+-------------
+
+Display => Es el tipo de visualizacion que tieneN los elementos HTML.
+
+1. Inblock
+2. Inline
+3. Inline-Block
+
+Ejemplo Inblock => Elementos que ocupan todo el ancho de la pantalla. Si se requiere agregar otro elemento, este se agregará automaticamente abajo. Se puede modificar su tamaño.
+
+CSS:
+    <style>
+        div{
+            background-color: papayawhip;
+            width: 200px;
+            height: 200px;
+        }
+    </style>
+
+HTML:
+    <div>INBLOCK</div>
+    <button>HOLA</button>
+
+Ejemplo Inline => Elementos que su caja mide exactamente lo mismo que su contenido. Si se quiere agregra otro elemento, este se agregara automaticamente al lado en la misma linea, excepto si es un elemento Inblock. Desventaja: No podemos cambiar su tamaño, ni modificar sus margenes de arriba-abajo.
+
+CSS:
+    <style>
+        a{
+            width: 100px;
+            height: 200px;
+            background-color: red;
+        }
+    </style>
+HTML:
+    <a href="/">INLINEEEEEEEEEEEEEEEEEEEEEEEEE</a>
+    <button>HOLA</button>
+
+Ejemplo Inline-Block => Mezcla lo mejor de ambos. Elementos que no ocupan todo el ancho de la pantalla y se puede modificar su tamaño y margenes. Su visualizacion es de tipo Inline, pero tiene caracteristicas de tipo inblock.
+
+CSS:
+    <style>
+        button{
+            margin: 50px;
+            height: 200px;
+            width: 200px;
+        }
+    </style>
+
+HTML:
+    <button>INLINE-BLOCK</button>
+    <a href="">Hola</a>
+    <a href="">Holaaaa</a>
+    <h1>Holaaaa</h1>
+
+
+--------------------------------------------------------
+FLEXBOX & CSS GRID: FUNDAMENTOS Y APLICACIONES PRACTICAS
+--------------------------------------------------------
+
+Alinear y centrar elementos en una pagina WEB solia ser una tarea frustrante, pero con flexbox y CSS grid todo cambió.  
+
+----------------
+DISPLAY: FLEXBOX
+----------------
+https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+
+** Permite organizar contenido de forma eficiente, ya sea distribuyendo elementos de una fila o creando cuadriculas completas donde cada pieza ocupa exactamente el lugar que necesitas.
+
+¿Cómo funciona Flexbox para alinear elementos?
+
+Flexbox trabaja con dos conceptos fundamentales: el contenedor (padre) y los items (hijos).Al aplicar 'display: flex' en el contenedor, todos los elementos hijos comienzan a responder a las propiedades de alineacion disponibles.
+
+Un punto importante es que 'display: flex'solo se coloca en los contenedores, nunca directamente en los items. Si un item a su vez contiene mas elementos y necesita comportarse como padre, entonces tambien recibe 'display: flex'.
+
+Las propiedades mas utiles desde el contenedor son:
+
+justify-content: alinea elementos en el eje principal (de izquierda a derecha)
+
+align-items: alinea elementos en el eje perpendicular (de arriba a abajo)
+
+flex-direction: Cambia el eje principal entre row y column.
+
+¿Cuando usar Flexbox?
+
+1. Menú de navegacion.
+2. Barras de herramientas.
+3. Formularios.
+4. Alinear elementos horizontal y verticalmente.
+5. Distrubuir elementos dentro de un contenedor.
+
+CSS:
+    <style>
+        body{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container{
+            width: 300px;
+            height: 300px;
+            background-color: papayawhip;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .item{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 30px;
+            height: 30px;
+            background-color: red;
+        }
+
+        .item:nth-child(2n + 1){
+            background-color: blue;
+        }
+    </style>
+
+HTML:
+    <section class="container">
+        <div class="item">1</div>
+        <div class="item">2</div>
+        <div class="item">3</div>
+        <div class="item">4</div>
+        <div class="item">5</div>
+    </section>
+-->
